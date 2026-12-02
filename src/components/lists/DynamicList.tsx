@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { useIsCommunity, usePermissionCheckers } from '@/hooks/usePermissions';
 import { useResolvedView } from '@/hooks/useResolvedView';
+import { withDestroyContentsNotice } from '@/lib/destroyContents';
 import { layoutViewFor } from '@/lib/layout';
 import { canAccessView } from '@/lib/permissions';
 import { getDisplayProperty } from '@/lib/schemaResolver';
@@ -126,20 +127,23 @@ function DynamicListView({ viewName, schema, resolved, list }: DynamicListViewPr
         title: allMatching
           ? t('list.deleteAllMatchingTitle', 'Delete all matching {{name}}', { name: list.pluralName })
           : t('list.deleteManyTitle', 'Delete {{count}} {{name}}', { count, name }),
-        description: allMatching
-          ? t(
-              'list.deleteAllMatchingDescription',
-              'Are you sure you want to delete ALL {{name}} matching the current filters? This action cannot be undone.',
-              { name: list.pluralName },
-            )
-          : t(
-              'list.deleteManyDescription',
-              'Are you sure you want to delete {{count}} {{name}}? This action cannot be undone.',
-              {
-                count,
-                name,
-              },
-            ),
+        description: withDestroyContentsNotice(
+          allMatching
+            ? t(
+                'list.deleteAllMatchingDescription',
+                'Are you sure you want to delete ALL {{name}} matching the current filters? This action cannot be undone.',
+                { name: list.pluralName },
+              )
+            : t(
+                'list.deleteManyDescription',
+                'Are you sure you want to delete {{count}} {{name}}? This action cannot be undone.',
+                {
+                  count,
+                  name,
+                },
+              ),
+          objectName,
+        ),
         confirmLabel: t('list.deleteAll', 'Delete all'),
         destructive: true,
         onConfirm: run,
@@ -168,10 +172,11 @@ function DynamicListView({ viewName, schema, resolved, list }: DynamicListViewPr
     if (action.type === 'delete') {
       setConfirm({
         title: t('list.deleteItemTitle', 'Delete {{name}}?', { name: list.singularName }),
-        description: t(
-          'list.deleteItemDescription',
-          'Are you sure you want to delete {{label}}? This action cannot be undone.',
-          { label },
+        description: withDestroyContentsNotice(
+          t('list.deleteItemDescription', 'Are you sure you want to delete {{label}}? This action cannot be undone.', {
+            label,
+          }),
+          objectName,
         ),
         confirmLabel: t('list.delete', 'Delete'),
         destructive: true,
