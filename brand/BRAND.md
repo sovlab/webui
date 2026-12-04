@@ -1,6 +1,6 @@
 # SovLab brand guide
 
-Version 1.4, November 2026 (1.2: app layout; 1.3: apps take the look of SovLab's Stalwart web interface; 1.4: one sign-in page). This folder is the single source of truth for SovLab colors, type, logo and layout.
+Version 1.5, December 2026 (1.2: app layout; 1.3: apps take the look of SovLab's Stalwart web interface; 1.4: one sign-in page; 1.5: warm alternate surface on websites). This folder is the single source of truth for SovLab colors, type, logo and layout.
 
 ## Files in this folder
 
@@ -119,6 +119,20 @@ Chart series order in apps: `green-strong`, `info`, warning amber (#D08A1E, char
 ### Web app logo
 
 Use the full logo (brackets, dot and wordmark) at 30px tall at the left of the top bar (never below 28px, about 113px wide, above the 100px minimum). Draw the brackets and wordmark in the current text color so one file serves both themes; the dot is always `green`. Use `sovlab-icon.svg` for favicons and app icons.
+
+## Websites
+
+Public websites (sovmail.ca and later sites) use the app tokens with one change: the alternate surface is warm, so long pages read like paper rather than like an admin screen.
+
+| Token | Website value | App value |
+| --- | --- | --- |
+| `surface-alt` | #F6F5F1 | #F4F5F7 |
+| `line` | #DCDAD3 | #D9DEE5 |
+
+- Light theme only. Dark theme keeps navy (#0E1A2B) and `surface-alt` #16263B.
+- The page itself stays white; the warm surface is for alternate bands, table headers and panels.
+- Apps (control plane, portal, Stalwart's web interface, sign-in pages) keep the cool values.
+- No gradients, glows, emoji, stock photos, clip-art, decorative icon grids, uppercase kickers or pills above titles, or titles built as "Thing: punchline". Figures explain something real and are drawn in SVG with the tokens.
 
 ## Typography
 
