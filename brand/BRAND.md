@@ -1,6 +1,6 @@
 # SovLab brand guide
 
-Version 1.5, December 2026 (1.2: app layout; 1.3: apps take the look of SovLab's Stalwart web interface; 1.4: one sign-in page; 1.5: warm alternate surface on websites). This folder is the single source of truth for SovLab colors, type, logo and layout.
+Version 1.6, December 2026 (1.2: app layout; 1.3: apps take the look of SovLab's Stalwart web interface; 1.4: one sign-in page; 1.5: warm alternate surface on websites; 1.6: slate for "protected in transit" in website figures). This folder is the single source of truth for SovLab colors, type, logo and layout.
 
 ## Files in this folder
 
@@ -132,6 +132,15 @@ Public websites (sovmail.ca and later sites) use the app tokens with one change:
 - Light theme only. Dark theme keeps navy (#0E1A2B) and `surface-alt` #16263B.
 - The page itself stays white; the warm surface is for alternate bands, table headers and panels.
 - Apps (control plane, portal, Stalwart's web interface, sign-in pages) keep the cool values.
+- Encryption figures and tables use three states, each with one color, and nothing else:
+
+  | State | Token | Light | Dark |
+  | --- | --- | --- | --- |
+  | Only the reader can open it (end to end) | `green` / `green-text` | #14B87A / #0B7A50 | #14B87A / #3DD69A |
+  | Protected in transit only (TLS): servers on the way can read it | `slate` (`slate-soft` behind text) | #3E5C76 (#E8EEF3) | #8FB0CC (#1A2C40) |
+  | Visible to servers (envelope, subject, "can read it") | `warning` | #9A5A00 | #F0B455 |
+
+  Slate passes 7.0:1 on white, 6.4:1 on the warm surface, 7.7:1 on navy. It is never used for buttons, links, status or decoration, and apps don't use it.
 - No gradients, glows, emoji, stock photos, clip-art, decorative icon grids, uppercase kickers or pills above titles, or titles built as "Thing: punchline". Figures explain something real and are drawn in SVG with the tokens.
 
 ## Typography
