@@ -207,6 +207,7 @@ export type StringFormat =
   | 'secretText'
   | 'uri'
   | 'color'
+  | 'image'
   | 'text'
   | 'html'
   | 'sieve'
