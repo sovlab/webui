@@ -69,6 +69,7 @@
   --destructive: #c42b36;
   --destructive-hover: #a8232d;
   --destructive-soft: #fdecec;
+  --destructive-text: #a8232d;
   --destructive-foreground: #ffffff;
 
   --success: #0b7a50;
@@ -146,6 +147,7 @@
   --destructive: #f2777e;
   --destructive-hover: #f58a8f;
   --destructive-soft: #3b1d24;
+  --destructive-text: #f58a8f;
   --destructive-foreground: #0e1a2b;
 
   --success: #3dd69a;
@@ -218,6 +220,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-hover: var(--destructive-hover);
   --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-text: var(--destructive-text);
   --color-destructive-foreground: var(--destructive-foreground);
 
   --color-success: var(--success);
@@ -271,6 +274,8 @@
 
   html {
     color-scheme: light;
+    scroll-padding-top: 6rem;
+    scroll-padding-bottom: 6rem;
   }
 
   html.dark {

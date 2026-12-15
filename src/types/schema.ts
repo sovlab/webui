@@ -16,18 +16,24 @@ export interface Schema {
 
 export type ObjectType = ObjectTypeSingleton | ObjectTypeObject | ObjectTypeView;
 
+export type ObjectAction = 'Get' | 'Query' | 'Create' | 'Update' | 'Destroy';
+
 export interface ObjectTypeSingleton {
   type: 'singleton';
   description: string;
   permissionPrefix: string;
   enterprise?: boolean;
+  userData?: boolean;
 }
 
 export interface ObjectTypeObject {
   type: 'object';
   description: string;
   permissionPrefix: string;
+  navigate?: ObjectAction;
   enterprise?: boolean;
+  ownerProperty?: string;
+  userData?: boolean;
 }
 
 export interface ObjectTypeView {
@@ -50,6 +56,7 @@ export interface ObjectSchemaMultiple {
 export interface ObjectVariant {
   name: string;
   label: string;
+  explanation?: string;
   schemaName?: string;
 }
 
@@ -63,6 +70,14 @@ export interface Field {
   type: FieldType;
   update: FieldUpdate;
   enterprise?: boolean;
+  pattern?: string;
+  derivedFrom?: string;
+  patternHint?: string;
+  lowercase?: boolean;
+  trim?: boolean;
+  reserved?: string[];
+  keyPattern?: string;
+  keyMaxLength?: number;
 }
 
 export type FieldUpdate = 'mutable' | 'immutable' | 'serverSet';
@@ -88,12 +103,15 @@ export interface FieldTypeString {
   nullable?: boolean;
 }
 
+export type DurationUnitHint = 'seconds' | 'minutes' | 'hours' | 'days';
+
 export interface FieldTypeNumber {
   type: 'number';
   format: NumberFormat;
   min?: number;
   max?: number;
   nullable?: boolean;
+  unit?: DurationUnitHint;
 }
 
 export interface FieldTypeUtcDateTime {
@@ -212,7 +230,8 @@ export type StringFormat =
   | 'html'
   | 'sieve'
   | 'localTime'
-  | 'localDate';
+  | 'localDate'
+  | 'scheduleKey';
 
 export type NumberFormat = 'integer' | 'unsignedInteger' | 'float' | 'size' | 'duration';
 
