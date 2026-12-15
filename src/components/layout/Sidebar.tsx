@@ -184,7 +184,7 @@ export function Sidebar() {
       <aside
         id={SIDEBAR_ID}
         aria-label={t('sidebar.label', 'Sidebar')}
-        className="fixed bottom-3 left-3 top-16 z-30 flex w-60 flex-col tile overflow-hidden"
+        className="fixed bottom-3 left-3 top-[calc(4rem+1px)] z-30 flex w-60 flex-col tile overflow-hidden"
       >
         <div className="flex-1 overflow-y-auto py-2.5 [scrollbar-width:thin]">
           <nav aria-label={layout.name} className="flex flex-col gap-0.5 px-2.5">
