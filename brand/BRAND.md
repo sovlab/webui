@@ -1,6 +1,6 @@
 # SovLab brand guide
 
-Version 1.6, December 2026 (1.2: app layout; 1.3: apps take the look of SovLab's Stalwart web interface; 1.4: one sign-in page; 1.5: warm alternate surface on websites; 1.6: slate for "protected in transit" in website figures). This folder is the single source of truth for SovLab colors, type, logo and layout.
+Version 1.7, December 2026 (1.2: app layout; 1.3: apps take the look of SovLab's Stalwart web interface; 1.4: one sign-in page; 1.5: warm alternate surface on websites; 1.6: slate for "protected in transit" in website figures; 1.7: app illustrations). This folder is the single source of truth for SovLab colors, type, logo and layout.
 
 ## Files in this folder
 
@@ -10,6 +10,7 @@ Version 1.6, December 2026 (1.2: app layout; 1.3: apps take the look of SovLab's
 | `tokens.json` | All tokens as structured data (colors with light and dark values, type styles, spacing, radius). |
 | `tokens.css` | The same tokens as CSS variables plus ready-made type classes (`.slide-title`, `.doc-body`, ...). Loads Inter and JetBrains Mono from Google Fonts. |
 | `logos/` | Logo files in SVG and transparent PNG. |
+| `illustrations/` | The app illustrations (mail, mail settings, chat), light and dark, in SVG and PNG. |
 
 ## Using this with Claude Code, Codex or other AI tools
 
@@ -119,6 +120,21 @@ Chart series order in apps: `green-strong`, `info`, warning amber (#D08A1E, char
 ### Web app logo
 
 Use the full logo (brackets, dot and wordmark) at 30px tall at the left of the top bar (never below 28px, about 113px wide, above the 100px minimum). Draw the brackets and wordmark in the current text color so one file serves both themes; the dot is always `green`. Use `sovlab-icon.svg` for favicons and app icons.
+
+## Illustrations
+
+Each app SovLab offers a mailbox has one illustration: the customer portal's Apps page shows it above the app's name and description. Use the same ones wherever those apps appear (website, help pages, slides).
+
+| File | App |
+| --- | --- |
+| `illustrations/mail-{light,dark}.svg` | Mail (the webmail): an envelope with a letter, a calendar and a contact card behind it, a green check. |
+| `illustrations/settings-{light,dark}.svg` | Mail settings (the mail server's own settings pages): a window of switches and a gear. |
+| `illustrations/chat-{light,dark}.svg` | Chat: two speech bubbles, the answer in green. |
+| `illustrations/<name>-{light,dark}-960px.png` | The same at 960 x 560 px, for tools that don't accept SVG. |
+
+Style, for any new one: flat shapes on a 240 x 140 grid, rounded corners (7 to 11 units), no outlines except a hairline `edge` on white cards, gray bars for text, one `green` accent and at most one other status color (`info`), two soft white circles in the corners, on a `success-soft` to `surface-alt` gradient tile. Colors are tokens only, so each drawing exists in light and dark. No people's faces, no 3D, no gradients inside the shapes.
+
+The source is `portal/templates/illustrations.html.j2` in the control plane (mail-shared-platform), drawn with the theme's CSS variables; `scripts/brand-illustrations.py` exports these files from it. Change the drawing there, export, then copy `brand/` to the other repositories.
 
 ## Websites
 

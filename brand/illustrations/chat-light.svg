@@ -1,0 +1,7 @@
+<svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" width="480" height="280"><title>SovLab chat</title><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6F6EF"/><stop offset="1" stop-color="#F4F5F7"/></linearGradient><clipPath id="r"><rect width="240" height="140" rx="12"/></clipPath></defs><g clip-path="url(#r)"><rect width="240" height="140" fill="url(#bg)"/>
+<circle fill="#FFFFFF" fill-opacity="0.45" cx="204" cy="22" r="52"/><circle fill="#FFFFFF" fill-opacity="0.45" cx="26" cy="128" r="34"/><path fill="#FFFFFF" stroke="rgba(14,26,43,0.08)" stroke-width="1.2" d="M50 34h96a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H84l-18 14v-14H50a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12z"/>
+  <rect fill="#0E1A2B" x="54" y="50" width="56" height="6" rx="3"/><rect fill="#E9ECF0" x="54" y="63" width="84" height="5" rx="2.5"/>
+  <rect fill="#E9ECF0" x="54" y="74" width="64" height="5" rx="2.5"/>
+  <path fill="#14B87A" d="M118 74h78a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10h-8v12l-15-12h-55a10 10 0 0 1-10-10V84a10 10 0 0 1 10-10z"/>
+  <rect fill="#FFFFFF" x="122" y="88" width="54" height="5" rx="2.5"/><rect fill="#FFFFFF" x="122" y="99" width="36" height="5" rx="2.5"/>
+</g></svg>
