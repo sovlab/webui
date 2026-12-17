@@ -14,7 +14,7 @@ import { SOURCE_CODE_URL } from '@/lib/branding';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { startAuthFlow } from '@/services/auth/oauth';
+import { AutoStartRefused, startAuthFlow } from '@/services/auth/oauth';
 import { errorMessage } from '@/lib/jmapErrors';
 import { claimAutoStart, loginHintFrom } from '@/lib/loginHint';
 import { useAuthStore } from '@/stores/authStore';
@@ -38,8 +38,10 @@ export default function LoginPage() {
     if (!hint || sessionExpired || autoStarted.current || !claimAutoStart()) return;
     autoStarted.current = true;
     setLoading(true);
-    startAuthFlow(hint, originalPath).catch((err) => {
-      setError(errorMessage(err, t('login.error', 'An unexpected error occurred')));
+    startAuthFlow(hint, originalPath, { automatic: true }).catch((err) => {
+      if (!(err instanceof AutoStartRefused)) {
+        setError(errorMessage(err, t('login.error', 'An unexpected error occurred')));
+      }
       setLoading(false);
     });
   }, [hint, sessionExpired, originalPath, t]);

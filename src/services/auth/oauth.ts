@@ -171,9 +171,31 @@ function getRedirectUri(): string {
   return `${window.location.origin}${basePath}/oauth/callback`;
 }
 
-export async function startAuthFlow(username: string, returnUrl?: string | null): Promise<void> {
+// SovLab: a sign-in that starts without a click (LoginPage's login_hint) only goes to an identity provider on this
+// page's own parent domain (mail.example.com -> id.example.com). A tenant's own directory could name any issuer:
+// for those, the user sees the form and decides.
+export class AutoStartRefused extends Error {}
+
+function parentDomain(host: string): string {
+  const labels = host.toLowerCase().split('.');
+  return labels.length > 2 ? labels.slice(1).join('.') : labels.join('.');
+}
+
+export async function startAuthFlow(
+  username: string,
+  returnUrl?: string | null,
+  opts: { automatic?: boolean } = {},
+): Promise<void> {
   const discovery = await discover(username);
   const { authorization_endpoint, token_endpoint, end_session_endpoint } = discovery;
+
+  if (opts.automatic) {
+    const url = URL.canParse(authorization_endpoint) ? new URL(authorization_endpoint) : null;
+    const host = url?.protocol === 'https:' ? url.hostname : '';
+    if (!host || parentDomain(host) !== parentDomain(window.location.hostname)) {
+      throw new AutoStartRefused();
+    }
+  }
 
   const clientId = resolveOAuthClientId(discovery.client_id_metadata_document_supported === true);
   if (!clientId) {
