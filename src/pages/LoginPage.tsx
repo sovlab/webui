@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
  */
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Loader2 } from 'lucide-react';
@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { startAuthFlow } from '@/services/auth/oauth';
 import { errorMessage } from '@/lib/jmapErrors';
-import { LOGIN_HINT_PARAM, parseLoginHint } from '@/lib/loginHint';
+import { claimAutoStart, loginHintFrom } from '@/lib/loginHint';
 import { useAuthStore } from '@/stores/authStore';
 
 export default function LoginPage() {
@@ -24,13 +24,25 @@ export default function LoginPage() {
   const location = useLocation();
   const originalPath = (location.state as { from?: string } | null)?.from ?? null;
   const [searchParams] = useSearchParams();
-  const [hint] = useState(() => parseLoginHint(searchParams.get(LOGIN_HINT_PARAM)));
+  const [hint] = useState(() => loginHintFrom(searchParams.toString(), originalPath));
   const [username, setUsername] = useState(hint);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const sessionExpired = useAuthStore((s) => s.sessionExpired);
 
   useDocumentTitle(t('login.title', 'Sign in'));
+
+  // SovLab: a hint in the link means the account is known, so go straight to the sign-in (once, see claimAutoStart).
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!hint || sessionExpired || autoStarted.current || !claimAutoStart()) return;
+    autoStarted.current = true;
+    setLoading(true);
+    startAuthFlow(hint, originalPath).catch((err) => {
+      setError(errorMessage(err, t('login.error', 'An unexpected error occurred')));
+      setLoading(false);
+    });
+  }, [hint, sessionExpired, originalPath, t]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
